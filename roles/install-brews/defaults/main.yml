@@ -7,6 +7,7 @@ taps:
   - weaveworks/tap # used to install eksctl
   - noahgorstein/tap # for jqp
   - josephpage/jetpack-io
+  - alajmo/mani # for mani
 brews:
   - pyenv # python version manager
   - git
@@ -98,4 +99,6 @@ casks:
   - rancher # alternative to docker desktop
   - msty # UI for ollama
   - warp # ai driven terminal
+  - reactotron # react native dev tool
+  - mani # tool to work with multiple repos
 ...
