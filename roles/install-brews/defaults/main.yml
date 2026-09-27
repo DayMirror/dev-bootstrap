@@ -101,4 +101,5 @@ casks:
   - warp # ai driven terminal
   - reactotron # react native dev tool
   - mani # tool to work with multiple repos
+  - shellcheck # tool to check correctness of shell scripts
 ...
