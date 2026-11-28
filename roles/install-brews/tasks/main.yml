@@ -3,6 +3,7 @@
   homebrew_tap:
     name: "{{ item }}"
     state: present
+    trust: true
   with_items: "{{ taps }}"
 
 - name: "Updating homebrew"

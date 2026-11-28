@@ -44,7 +44,6 @@ brews:
   - rust
   - cmake
   - cocoapods
-  - docker
   - mono # mono runtime support (c#)
   - mongodb-community # mongodb, mongosh and tools
   - mongosh # MongoDB shell
@@ -60,14 +59,10 @@ brews:
   - k9s # kubernetes cli ui
   - helm # kubernetes helm
   - minikube # kubernetes minikube
-  - crossplane
   - terraform
   - watch # run command repeatedly
   - golang # go language
-  - composer # dependency manager for php
   - eksctl # EKS control utility
-  - redis
-  - poetry # python 3 package manager
   - font-hack-nerd-font # nerd fonts
   - zplug # plugin manager for zsh
   - nvm # node version manager
@@ -75,22 +70,18 @@ brews:
   - ollama
   - btop # cpu & more monitoring tool
   - huggingface-cli
-  - jqp
+  - jqp # interactive jq
   - nushell # cool bash/zsh alternative
-  - starship # cross-shell compatible prompt
-  - carapace # multi-shell completion library
   - devbox # isolated dev env built on top of nix
 casks:
   - gimp
   - iterm2
   - visual-studio-code
-  - intellij-idea-ce
   - sourcetree
   - google-chrome
   - charles # HTTP proxy and monitor
   - postman # tool for warking with web API's
   - mactex # latex editor
-  - rider
   - dotnet
   - graphql-playground # more powerful than GraphiQl for development
   - google-cloud-sdk # google cloud cli tool
@@ -102,4 +93,5 @@ casks:
   - reactotron # react native dev tool
   - mani # tool to work with multiple repos
   - shellcheck # tool to check correctness of shell scripts
+  - dbeaver-community # sql db management tool
 ...
