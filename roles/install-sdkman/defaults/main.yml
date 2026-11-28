@@ -1,0 +1,11 @@
+---
+install_sdkman_auto_answer: true
+install_sdkman_packages:
+  - candidate: java
+    version: "25.0.5.0+8-zulu"
+  - candidate: java # current SDKMAN default
+  - candidate: groovy
+  - candidate: kotlin
+  - candidate: ant
+  - candidate: maven
+  - candidate: gradle

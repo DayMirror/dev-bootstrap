@@ -1,28 +1,25 @@
 ---
-- name: "Installing homebrew taps"
-  homebrew_tap:
-    name: "{{ item }}"
-    state: present
-    trust: true
-  with_items: "{{ taps }}"
+- name: Install Homebrew packages
+  environment:
+    PATH: "/opt/homebrew/bin:/usr/local/bin:{{ ansible_env.PATH | default('') }}"
+  block:
+    - name: Check Homebrew is installed
+      ansible.builtin.command: brew --prefix
+      changed_when: false
 
-- name: "Updating homebrew"
-  homebrew:
-    update_homebrew: yes
-  changed_when: no
+    - name: Install Homebrew taps
+      community.general.homebrew_tap:
+        name: "{{ install_brews_taps }}"
+        state: present
 
-- name: "Installing homebrew packages"
-  homebrew:
-    name: "{{ brews }}"
-    state: present
+    - name: Install Homebrew formulae
+      community.general.homebrew:
+        name: "{{ install_brews_formulae }}"
+        state: present
+        update_homebrew: "{{ install_brews_update }}"
 
-- name: "Installing homebrew casks"
-  homebrew_cask:
-    name: "{{ item }}"
-    state: present
-  loop: "{{ casks }}"
-  register: result
-  failed_when:
-    - result.failed
-    - not(result.msg is search("It seems there is already an App at"))
-...
+    - name: Install Homebrew casks
+      community.general.homebrew_cask:
+        name: "{{ install_brews_casks }}"
+        state: present
+        accept_external_apps: true

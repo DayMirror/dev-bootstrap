@@ -1,13 +1,4 @@
 ---
-- name: setup-dotfiles
-  src: https://github.com/DayMirror/ansible-role-setup-dotfiles.git
-- name: install-nodes
-  src: https://github.com/DayMirror/ansible-role-install-nodes.git
-# - name: install-crates
-  # src: https://github.com/DayMirror/ansible-role-install-crates.git
-- name: install-gems
-  src: https://github.com/DayMirror/ansible-role-install-gems.git
-- name: install-dmg
-  src: https://github.com/DayMirror/ansible-role-install-dmg.git
+- src: Comcast.sdkman
 - src: fubarhouse.rust
 ...

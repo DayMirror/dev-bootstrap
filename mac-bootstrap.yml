@@ -6,4 +6,6 @@
     - install-sdkman
     - install-brews
     - install-nodes
+    - install-gems
+    - setup-dotfiles
 ...

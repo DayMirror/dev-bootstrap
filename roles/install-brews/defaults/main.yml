@@ -1,15 +1,14 @@
 ---
-taps:
-  - thoughtbot/formulae # rcm
-  - browsh-org/homebrew-browsh # brow sh (cli web browser)
-  - AdoptOpenJDK/openjdk
-  - mongodb/brew
-  - weaveworks/tap # used to install eksctl
-  - noahgorstein/tap # for jqp
-  - josephpage/jetpack-io
-  - alajmo/mani # for mani
-brews:
+# Set false to skip `brew update` on reruns.
+install_brews_update: true
+install_brews_taps:
+  - browsh-org/homebrew-browsh # browsh, a text-based web browser
+  - mongodb/brew # MongoDB community database server
+  - josephpage/jetpack-io # devbox, isolated dev environments on Nix
+  - omnigent-ai/tap # omnigent, a harness that runs coding agents
+install_brews_formulae:
   - pyenv # python version manager
+  - uv # fast Python package installer and resolver
   - git
   - git-extras # A pack of handful additional commands for git
   - tig # NCurses-based text-mode interface for git
@@ -37,13 +36,16 @@ brews:
   - md5sha1sum # Package that adds commands 'md5sum' and 'sha1sum'
   - reattach-to-user-namespace # enables pbcopy and pbpaste in tmux
   - rename # cli tool to rename multiple files
-  - gpg2
+  - gnupg
   - hyperfine # cli tool for benchmarking
   - nodejs # tsuquyomi vim plugin doesn't work with nvm
   - ruby
   - rust
   - cmake
   - cocoapods
+  - watchman # file watcher used by Metro and React Native
+  - ios-deploy # install and debug iPhone apps from the command line
+  - scrcpy # display and control an Android device
   - mono # mono runtime support (c#)
   - mongodb-community # mongodb, mongosh and tools
   - mongosh # MongoDB shell
@@ -63,35 +65,45 @@ brews:
   - watch # run command repeatedly
   - golang # go language
   - eksctl # EKS control utility
-  - font-hack-nerd-font # nerd fonts
   - zplug # plugin manager for zsh
   - nvm # node version manager
+  - pnpm # fast disk-efficient JavaScript package manager
   - mitmproxy # open-source https proxy
-  - ollama
+  - ollama # local LLM runtime
+  - aider # terminal AI pair programmer
+  - opencode # terminal AI coding agent
+  - pi-coding-agent # Pi, a terminal AI coding agent
+  - omnigent # harness for Claude Code, Codex, and other agents
   - btop # cpu & more monitoring tool
-  - huggingface-cli
+  - hf # huggingface hub cli
   - jqp # interactive jq
   - nushell # cool bash/zsh alternative
   - devbox # isolated dev env built on top of nix
-casks:
-  - gimp
-  - iterm2
-  - visual-studio-code
-  - sourcetree
-  - google-chrome
-  - charles # HTTP proxy and monitor
-  - postman # tool for warking with web API's
-  - mactex # latex editor
-  - dotnet
-  - graphql-playground # more powerful than GraphiQl for development
-  - google-cloud-sdk # google cloud cli tool
-  - robo-3t # mongodb management tool
-  - openlens # kubernetes management dashboard
-  - rancher # alternative to docker desktop
-  - msty # UI for ollama
-  - warp # ai driven terminal
-  - reactotron # react native dev tool
-  - mani # tool to work with multiple repos
+  - lazydocker # terminal UI for Docker containers and Compose stacks
   - shellcheck # tool to check correctness of shell scripts
-  - dbeaver-community # sql db management tool
-...
+  - mani # tool to work with multiple repos
+install_brews_casks:
+  - gimp # raster image editor
+  - iterm2 # terminal emulator
+  - visual-studio-code # code editor
+  - sourcetree # Git GUI client
+  - google-chrome # web browser
+  - charles # HTTP proxy and monitor
+  - postman # tool for working with web APIs
+  - mactex # LaTeX distribution
+  - dotnet-sdk # .NET SDK and runtime
+  - google-cloud-sdk # Google Cloud command-line tools
+  - studio-3t # MongoDB GUI client
+  - openlens # open-source Kubernetes management dashboard
+  - rancher # container runtime, alternative to Docker Desktop
+  - mstystudio # desktop UI for running local and online LLMs
+  - codex # OpenAI Codex coding agent for the terminal
+  - claude-code # Anthropic Claude Code coding agent for the terminal
+  - antigravity-cli # Google Antigravity agent CLI
+  - block-goose # Block's Goose AI agent
+  - cursor # AI code editor
+  - warp # AI-assisted terminal
+  - reactotron # React and React Native debugging app
+  - android-studio # Android SDK, emulator, and IDE
+  - font-hack-nerd-font # Hack font patched with extra icons
+  - dbeaver-community # SQL database GUI client

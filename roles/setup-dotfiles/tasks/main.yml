@@ -1,0 +1,61 @@
+---
+- name: Checking if the dotfiles folder already exists
+  stat:
+    path: ~/.dotfiles
+  register: dotfiles_folder
+  changed_when: False
+
+- name: Cloning dotfiles
+  git:
+    repo: "{{ dotfiles_repo }}"
+    dest: ~/.dotfiles
+    accept_newhostkey: true
+  when: not dotfiles_folder.stat.exists
+
+- name: Setting up dotfiles links
+  shell: rcup -v
+  when: not dotfiles_folder.stat.exists
+
+- name: Checking if tmux plugins manager is installed
+  stat:
+    path: ~/.tmux/plugins/tpm
+  register: tmux_plugins_manager
+  changed_when: False
+
+- name: Installing tmux plugins manager
+  git:
+    repo: "{{ tpm_repo }}"
+    dest: ~/.tmux/plugins/tpm
+    depth: 1
+  when: not tmux_plugins_manager.stat.exists
+
+- name: Checking if vim-plug is installed
+  stat:
+    path: ~/.vim/autoload/plug.vim
+  register: vim_plug
+  changed_when: False
+
+- name: Installing vim-plug
+  shell: curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+  when: not vim_plug.stat.exists
+
+- name: Checking if zplug is installed
+  stat:
+    path: ~/.zplug
+  register: zplug
+  changed_when: False
+
+- name: Installing zplug
+  shell: curl -sL --proto-redir -all,https https://raw.githubusercontent.com/zplug/installer/master/installer.zsh | zsh
+  when: not zplug.stat.exists
+
+- name: Checking default shell
+  shell: echo $(basename $SHELL)
+  register: default_shell
+  changed_when: False
+
+- name: Setting zsh as default shell
+  shell: chsh -s /bin/zsh
+  ignore_errors: yes
+  when: default_shell.stdout != 'zsh'
+...
