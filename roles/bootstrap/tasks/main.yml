@@ -1,0 +1,56 @@
+---
+- name: Check for Xcode Command Line Tools
+  ansible.builtin.command: xcode-select -p
+  register: bootstrap_xcode_select
+  changed_when: false
+  failed_when: false
+
+- name: Open the Xcode Command Line Tools installer
+  ansible.builtin.command: xcode-select --install
+  when: bootstrap_xcode_select.rc != 0
+  register: bootstrap_xcode_install
+  changed_when: bootstrap_xcode_install.rc == 0
+  failed_when: false
+
+- name: Wait until Xcode Command Line Tools are installed
+  ansible.builtin.command: xcode-select -p
+  register: bootstrap_xcode_ready
+  until: bootstrap_xcode_ready.rc == 0
+  retries: 60
+  delay: 10
+  changed_when: false
+  when: bootstrap_xcode_select.rc != 0
+
+- name: Check for Homebrew
+  ansible.builtin.stat:
+    path: "{{ bootstrap_homebrew_prefix }}/bin/brew"
+  register: bootstrap_brew
+
+- name: Install Homebrew
+  ansible.builtin.shell: /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  args:
+    creates: "{{ bootstrap_homebrew_prefix }}/bin/brew"
+  environment:
+    NONINTERACTIVE: "1"
+  when: not bootstrap_brew.stat.exists
+
+- name: Ensure Homebrew is on the shell PATH
+  ansible.builtin.lineinfile:
+    path: "{{ ansible_env.HOME }}/.zprofile"
+    line: 'eval "$({{ bootstrap_homebrew_prefix }}/bin/brew shellenv)"'
+    create: true
+
+- name: Ensure Ansible is installed
+  ansible.builtin.command: "{{ bootstrap_homebrew_prefix }}/bin/brew install ansible"
+  register: bootstrap_ansible
+  changed_when: "'already installed' not in bootstrap_ansible.stdout"
+
+- name: Install Galaxy roles from requirements.yml
+  ansible.builtin.command:
+    argv:
+      - ansible-galaxy
+      - install
+      - -r
+      - "{{ bootstrap_requirements_file }}"
+  register: bootstrap_galaxy
+  changed_when: "'was installed successfully' in bootstrap_galaxy.stdout"

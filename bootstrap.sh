@@ -1,20 +1,30 @@
 #!/bin/sh
 
-# Installing Xcode command line tools (opens UI window)
-xcode-select --install
+# Ansible cannot install itself. On a Mac that does not have it yet, install
+# just enough to launch the playbook. roles/bootstrap then installs the Xcode
+# command line tools, Homebrew, the shell PATH entry, and Galaxy roles.
 
-# Installing Homebrew if it is not installed
-brew || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+if ! command -v ansible >/dev/null 2>&1; then
+  if ! xcode-select -p >/dev/null 2>&1; then
+    xcode-select --install
+    echo "Finish the Xcode Command Line Tools install. Waiting..."
+    until xcode-select -p >/dev/null 2>&1; do
+      sleep 5
+    done
+  fi
 
-# Adding brew to the PATH
-brew || (echo; echo 'eval "$(/opt/homebrew/bin/brew shellenv)"') >> $HOME/.zprofile
-eval "$(/opt/homebrew/bin/brew shellenv)"
+  if ! command -v brew >/dev/null 2>&1 && [ ! -x /opt/homebrew/bin/brew ] && [ ! -x /usr/local/bin/brew ]; then
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  fi
 
-# Installing ansible if it is not installed
-ansible || brew install ansible
+  if [ -x /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  elif [ -x /usr/local/bin/brew ]; then
+    eval "$(/usr/local/bin/brew shellenv)"
+  fi
 
-# Installing ansible roles
-ansible-galaxy install -r requirements.yml --force
+  brew install ansible
+fi
 
-# Running ansible playbook
+cd "$(dirname "$0")" || exit 1
 ansible-playbook mac-bootstrap.yml

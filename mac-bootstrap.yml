@@ -1,7 +1,10 @@
 ---
 - hosts: localhost
   connection: local
+  environment:
+    PATH: "/opt/homebrew/bin:/usr/local/bin:{{ ansible_env.PATH | default('') }}"
   roles:
+    - bootstrap
     - shell-setup
     - install-sdkman
     - install-brews
