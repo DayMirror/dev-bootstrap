@@ -51,10 +51,8 @@ zplug "plugins/ansible", from:oh-my-zsh # ansible commands aliases
 #zplug "lukechilds/zsh-nvm" # manager and additional functionality for nvm (node version manager)
 # zplug "wesbos/Cobalt2-iterm", as:theme
 zplug "romkatv/powerlevel10k", as:theme, depth:1 # fast theme
-zplug "carapace-sh/carapace-bin", from:gh-r, as:command # smart autocompletions
+#zplug "carapace-sh/carapace-bin", from:gh-r, as:command # smart autocompletions (installed with brew or other way)
 
-# manage zplug itself as a plugins
-zplug "zplug/zplug", hook-build:'zplug --self-manage'
 
 # zplug check returns true if all packages are installed
 # Therefore, when it returns false, run zplug install
