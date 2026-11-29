@@ -7,19 +7,32 @@
       ansible.builtin.command: brew --prefix
       changed_when: false
 
-    - name: Install Homebrew taps
-      community.general.homebrew_tap:
-        name: "{{ install_brews_taps }}"
-        state: present
-
-    - name: Install Homebrew formulae
+    - name: Update Homebrew
       community.general.homebrew:
-        name: "{{ install_brews_formulae }}"
-        state: present
-        update_homebrew: "{{ install_brews_update }}"
+        update_homebrew: true
+      when: install_brews_update
 
-    - name: Install Homebrew casks
+    - name: Install Homebrew tap
+      community.general.homebrew_tap:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ install_brews_taps }}"
+      loop_control:
+        label: "{{ item }}"
+
+    - name: Install Homebrew formula
+      community.general.homebrew:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ install_brews_formulae }}"
+      loop_control:
+        label: "{{ item }}"
+
+    - name: Install Homebrew cask
       community.general.homebrew_cask:
-        name: "{{ install_brews_casks }}"
+        name: "{{ item }}"
         state: present
         accept_external_apps: true
+      loop: "{{ install_brews_casks }}"
+      loop_control:
+        label: "{{ item }}"

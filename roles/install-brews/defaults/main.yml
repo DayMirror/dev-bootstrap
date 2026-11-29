@@ -92,8 +92,6 @@ install_brews_casks:
   - charles # HTTP proxy and monitor
   - mitmproxy # open-source https proxy
   - postman # tool for working with web APIs
-  - mactex # LaTeX distribution
-  - dotnet-sdk # .NET SDK and runtime
   - google-cloud-sdk # Google Cloud command-line tools
   - studio-3t # MongoDB GUI client
   - openlens # open-source Kubernetes management dashboard
