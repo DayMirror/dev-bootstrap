@@ -1,0 +1,10 @@
+---
+- name: Install Galaxy roles from requirements.yml
+  ansible.builtin.command:
+    argv:
+      - ansible-galaxy
+      - install
+      - -r
+      - "{{ install_galaxy_requirements_file }}"
+  register: install_galaxy_result
+  changed_when: "'was installed successfully' in install_galaxy_result.stdout"

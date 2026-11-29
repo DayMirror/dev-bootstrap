@@ -1,42 +1,64 @@
 ---
-- name: Checking if the dotfiles folder already exists
-  stat:
-    path: ~/.dotfiles
-  register: dotfiles_folder
-  changed_when: False
+- name: Resolve project dotfiles path
+  ansible.builtin.set_fact:
+    setup_dotfiles_src: "{{ dotfiles_dir | realpath }}"
 
-- name: Cloning dotfiles
-  git:
-    repo: "{{ dotfiles_repo }}"
-    dest: ~/.dotfiles
-    accept_newhostkey: true
-  when: not dotfiles_folder.stat.exists
+- name: Assert project dotfiles directory exists
+  ansible.builtin.stat:
+    path: "{{ setup_dotfiles_src }}"
+  register: setup_dotfiles_src_stat
+  failed_when: not setup_dotfiles_src_stat.stat.exists or not setup_dotfiles_src_stat.stat.isdir
+
+- name: Checking ~/.dotfiles
+  ansible.builtin.stat:
+    path: "{{ ansible_facts['env']['HOME'] }}/.dotfiles"
+  register: dotfiles_home
+  changed_when: false
+
+- name: Remove ~/.dotfiles when it is not the project link
+  ansible.builtin.file:
+    path: "{{ ansible_facts['env']['HOME'] }}/.dotfiles"
+    state: absent
+  when:
+    - dotfiles_home.stat.exists
+    - not (dotfiles_home.stat.islnk | default(false)
+           and (dotfiles_home.stat.lnk_source | default('') | realpath) == setup_dotfiles_src)
+
+- name: Link project dotfiles to ~/.dotfiles
+  ansible.builtin.file:
+    src: "{{ setup_dotfiles_src }}"
+    dest: "{{ ansible_facts['env']['HOME'] }}/.dotfiles"
+    state: link
+  register: dotfiles_link
 
 - name: Setting up dotfiles links
-  shell: rcup -v
-  when: not dotfiles_folder.stat.exists
+  ansible.builtin.command: rcup -v
+  environment:
+    PATH: "/opt/homebrew/bin:/usr/local/bin:{{ ansible_facts['env']['HOME'] }}/.local/bin:{{ ansible_facts['env']['PATH'] | default('') }}"
+    DOTFILES_DIRS: "{{ setup_dotfiles_src }}"
+  when: dotfiles_link is changed
 
 - name: Checking if tmux plugins manager is installed
-  stat:
-    path: ~/.tmux/plugins/tpm
+  ansible.builtin.stat:
+    path: "{{ ansible_facts['env']['HOME'] }}/.tmux/plugins/tpm"
   register: tmux_plugins_manager
-  changed_when: False
+  changed_when: false
 
 - name: Installing tmux plugins manager
-  git:
+  ansible.builtin.git:
     repo: "{{ tpm_repo }}"
-    dest: ~/.tmux/plugins/tpm
+    dest: "{{ ansible_facts['env']['HOME'] }}/.tmux/plugins/tpm"
     depth: 1
   when: not tmux_plugins_manager.stat.exists
 
 - name: Checking if vim-plug is installed
-  stat:
-    path: ~/.vim/autoload/plug.vim
+  ansible.builtin.stat:
+    path: "{{ ansible_facts['env']['HOME'] }}/.vim/autoload/plug.vim"
   register: vim_plug
-  changed_when: False
+  changed_when: false
 
 - name: Installing vim-plug
-  shell: curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+  ansible.builtin.shell: curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
   when: not vim_plug.stat.exists
 
 - name: Install zplug via Homebrew
@@ -45,14 +67,22 @@
     state: present
   environment:
     PATH: "/opt/homebrew/bin:/usr/local/bin:{{ ansible_facts['env']['PATH'] | default('') }}"
+  when: ansible_facts['os_family'] == 'Darwin'
+
+- name: Install zplug via git
+  ansible.builtin.git:
+    repo: "{{ zplug_repo }}"
+    dest: "{{ ansible_facts['env']['HOME'] }}/.zplug"
+    depth: 1
+  when: ansible_facts['os_family'] != 'Darwin'
 
 - name: Checking default shell
-  shell: echo $(basename $SHELL)
+  ansible.builtin.shell: echo $(basename $SHELL)
   register: default_shell
-  changed_when: False
+  changed_when: false
 
 - name: Setting zsh as default shell
-  shell: chsh -s /bin/zsh
-  ignore_errors: yes
+  ansible.builtin.shell: chsh -s "$(command -v zsh)"
+  ignore_errors: true
   when: default_shell.stdout != 'zsh'
 ...

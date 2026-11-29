@@ -5,10 +5,10 @@
     PATH: "/opt/homebrew/bin:/usr/local/bin:{{ lookup('env', 'PATH') }}"
   roles:
     - bootstrap
+    - install-galaxy
     - shell-setup
     - install-sdkman
     - install-brews
     - install-nodes
     - install-gems
     - setup-dotfiles
-...

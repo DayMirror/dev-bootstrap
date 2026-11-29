@@ -39,13 +39,3 @@
     path: "{{ ansible_facts['env']['HOME'] }}/.zprofile"
     line: 'eval "$({{ bootstrap_homebrew_prefix }}/bin/brew shellenv)"'
     create: true
-
-- name: Install Galaxy roles from requirements.yml
-  ansible.builtin.command:
-    argv:
-      - ansible-galaxy
-      - install
-      - -r
-      - "{{ bootstrap_requirements_file }}"
-  register: bootstrap_galaxy
-  changed_when: "'was installed successfully' in bootstrap_galaxy.stdout"

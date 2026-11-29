@@ -1,0 +1,11 @@
+---
+# Minimal host prerequisites for the Linux playbook. Package installs beyond
+# this belong in dedicated roles as they are added.
+- name: Install base packages
+  ansible.builtin.package:
+    name:
+      - git
+      - curl
+      - zsh
+    state: present
+  become: true

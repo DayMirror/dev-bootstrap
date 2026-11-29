@@ -1,4 +1,5 @@
 ---
-dotfiles_repo: https://github.com/DayMirror/dotfiles.git
+# Always use the dotfiles/ directory shipped with this project.
+dotfiles_dir: "{{ playbook_dir }}/dotfiles"
 tpm_repo: https://github.com/tmux-plugins/tpm
-...
+zplug_repo: https://github.com/zplug/zplug.git

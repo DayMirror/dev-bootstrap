@@ -1,0 +1,2 @@
+---
+install_galaxy_requirements_file: "{{ playbook_dir }}/requirements.yml"

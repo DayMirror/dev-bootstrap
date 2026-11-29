@@ -1,0 +1,13 @@
+---
+- hosts: localhost
+  connection: local
+  environment:
+    PATH: "{{ lookup('env', 'HOME') }}/.local/bin:/usr/local/bin:{{ lookup('env', 'PATH') }}"
+  roles:
+    - bootstrap-linux
+    - install-galaxy
+    - shell-setup
+    - install-sdkman
+    - install-nodes
+    - install-gems
+    - setup-dotfiles

@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Editors / IDEs
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# Ansible
+*.retry
+.ansible/
+
+# Secrets / vault
+.vault_pass
+.vault_pass.txt
+vault_pass
+
+# Python (Ansible / local tooling)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Logs / temp
+*.log
+*.tmp
+.cache/
