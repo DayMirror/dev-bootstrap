@@ -27,4 +27,11 @@ if ! command -v ansible >/dev/null 2>&1; then
 fi
 
 cd "$(dirname "$0")" || exit 1
-ansible-playbook mac-bootstrap.yml
+
+# Comcast.sdkman tags its sudo tasks sdkman_privilege. On macOS they install no
+# packages and only chown the user's own ~/.sdkman, so skip them to avoid sudo.
+if [ "$(uname -s)" = "Darwin" ]; then
+  set -- --skip-tags sdkman_privilege "$@"
+fi
+
+ansible-playbook mac-bootstrap.yml "$@"

@@ -1,4 +1,4 @@
 ---
 # Apple Silicon uses /opt/homebrew; Intel Macs use /usr/local.
-bootstrap_homebrew_prefix: "{{ '/opt/homebrew' if ansible_architecture == 'arm64' else '/usr/local' }}"
+bootstrap_homebrew_prefix: "{{ '/opt/homebrew' if ansible_facts['architecture'] == 'arm64' else '/usr/local' }}"
 bootstrap_requirements_file: "{{ playbook_dir }}/requirements.yml"

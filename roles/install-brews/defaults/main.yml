@@ -6,6 +6,7 @@ install_brews_taps:
   - mongodb/brew # MongoDB community database server
   - josephpage/jetpack-io # devbox, isolated dev environments on Nix
   - omnigent-ai/tap # omnigent, a harness that runs coding agents
+  - hashicorp/tap # terraform, removed from homebrew-core
 install_brews_formulae:
   - pyenv # python version manager
   - uv # fast Python package installer and resolver
@@ -61,14 +62,13 @@ install_brews_formulae:
   - k9s # kubernetes cli ui
   - helm # kubernetes helm
   - minikube # kubernetes minikube
-  - terraform
+  - hashicorp/tap/terraform
   - watch # run command repeatedly
   - golang # go language
   - eksctl # EKS control utility
   - zplug # plugin manager for zsh
   - nvm # node version manager
   - pnpm # fast disk-efficient JavaScript package manager
-  - mitmproxy # open-source https proxy
   - ollama # local LLM runtime
   - aider # terminal AI pair programmer
   - opencode # terminal AI coding agent
@@ -89,6 +89,7 @@ install_brews_casks:
   - sourcetree # Git GUI client
   - google-chrome # web browser
   - charles # HTTP proxy and monitor
+  - mitmproxy # open-source https proxy
   - postman # tool for working with web APIs
   - mactex # LaTeX distribution
   - dotnet-sdk # .NET SDK and runtime
