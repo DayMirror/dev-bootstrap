@@ -82,6 +82,7 @@ install_brews_formulae:
   - lazydocker # terminal UI for Docker containers and Compose stacks
   - shellcheck # tool to check correctness of shell scripts
   - mani # tool to work with multiple repos
+  - carapace # shell autocompletion for zsh and bash
 install_brews_casks:
   - gimp # raster image editor
   - iterm2 # terminal emulator
