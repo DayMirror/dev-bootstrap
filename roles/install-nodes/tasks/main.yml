@@ -8,11 +8,14 @@
 
 - name: Install Expo and EAS CLIs
   community.general.npm:
-    name:
-      - expo # Expo CLI for React Native projects
-      - eas-cli # Expo Application Services CLI
+    name: "{{ item }}"
     state: present
     global: true
+  loop:
+    - expo # Expo CLI for React Native projects
+    - eas-cli # Expo Application Services CLI
+  loop_control:
+    label: "{{ item }}"
   environment:
-    PATH: "/opt/homebrew/bin:/usr/local/bin:{{ ansible_env.PATH | default('') }}"
+    PATH: "/opt/homebrew/bin:/usr/local/bin:{{ ansible_facts['env']['PATH'] | default('') }}"
 ...

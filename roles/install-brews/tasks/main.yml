@@ -1,7 +1,7 @@
 ---
 - name: Install Homebrew packages
   environment:
-    PATH: "/opt/homebrew/bin:/usr/local/bin:{{ ansible_env.PATH | default('') }}"
+    PATH: "/opt/homebrew/bin:/usr/local/bin:{{ ansible_facts['env']['PATH'] | default('') }}"
   block:
     - name: Check Homebrew is installed
       ansible.builtin.command: brew --prefix
@@ -14,11 +14,12 @@
 
     - name: Install Homebrew tap
       community.general.homebrew_tap:
-        name: "{{ item }}"
+        name: "{{ item.name | default(item) }}"
         state: present
+        trust: "{{ item.trust | default(omit) }}"
       loop: "{{ install_brews_taps }}"
       loop_control:
-        label: "{{ item }}"
+        label: "{{ item.name | default(item) }}"
 
     - name: Install Homebrew formula
       community.general.homebrew:
