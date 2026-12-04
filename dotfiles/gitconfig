@@ -1,8 +1,6 @@
-[include]
-	path = ~/.gitconfig.local
-
 [core]
 	editor = vim
+	excludesfile = ~/.gitignore_global
 
 [merge]
 	tool = vscode
@@ -1055,16 +1053,10 @@
 	default = matching
 [credential]
 	helper = store
-[difftool "sourcetree"]
-	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
-	path = 
-[mergetool "sourcetree"]
-	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
-	trustExitCode = true
-[core]
-	excludesfile = /Users/damirathlo/.gitignore_global
-[commit]
-	template = /Users/dimaev/.stCommitMsg
 [user]
-	name = Damir
-	email = damir.imaev.dev@gmail.com
+	name = Damir ATHLO
+	email = damir.imaev@athlo.app
+
+# Machine-specific paths and tools live in ~/.gitconfig.local.
+[include]
+	path = ~/.gitconfig.local

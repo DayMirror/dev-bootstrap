@@ -85,6 +85,7 @@ install_brews_formulae:
   - shellcheck # tool to check correctness of shell scripts
   - mani # tool to work with multiple repos
   - carapace # shell autocompletion for zsh and bash
+  - wireshark # network analyzer and capture tool
 install_brews_casks:
   - gimp # raster image editor
   - iterm2 # terminal emulator
@@ -95,7 +96,6 @@ install_brews_casks:
   - mitmproxy # open-source https proxy
   - postman # tool for working with web APIs
   - google-cloud-sdk # Google Cloud command-line tools
-  - studio-3t # MongoDB GUI client
   - openlens # open-source Kubernetes management dashboard
   - rancher # container runtime, alternative to Docker Desktop
   - mstystudio # desktop UI for running local and online LLMs
@@ -106,7 +106,6 @@ install_brews_casks:
   - docker/tap/sbx # Docker Sandboxes CLI for running coding agents in microVMs
   - droid # Factory Droid coding agent
   - cursor # AI code editor
-  - warp # AI-assisted terminal
   - reactotron # React and React Native debugging app
   - android-studio # Android SDK, emulator, and IDE
   - font-hack-nerd-font # Hack font patched with extra icons
