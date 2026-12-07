@@ -105,3 +105,4 @@ source <(mani completion zsh)
 # zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
 source <(carapace _carapace)
 
+export SDKMAN_OFFLINE_MODE=false
