@@ -86,6 +86,7 @@ install_brews_formulae:
   - mani # tool to work with multiple repos
   - carapace # shell autocompletion for zsh and bash
   - wireshark # network analyzer and capture tool
+  - openspec
 install_brews_casks:
   - gimp # raster image editor
   - iterm2 # terminal emulator
