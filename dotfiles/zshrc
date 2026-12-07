@@ -106,3 +106,6 @@ source <(mani completion zsh)
 source <(carapace _carapace)
 
 export SDKMAN_OFFLINE_MODE=false
+
+# Added by CAPA installer
+export PATH="$HOME/.local/bin:$PATH"
