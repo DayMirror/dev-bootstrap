@@ -15,6 +15,7 @@ install_brews_formulae:
   - git
   - git-extras # A pack of handful additional commands for git
   - tig # NCurses-based text-mode interface for git
+  - gh # github cli
   - ack # better searching tool than grep
   - the_silver_searcher # A code searching tool similar to ack, with a focus on speed
   - tmux
